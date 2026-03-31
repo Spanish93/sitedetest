@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Réalisations | MP Espaces Verts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+    <style>
+        /* --- FILTRES AVEC COMPTEURS --- */
+        .filter-bar {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.2rem;
+            border-radius: 100px;
+            border: 2px solid var(--gris-clair);
+            background: var(--blanc);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--gris-texte);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Petite info-bulle pour le nombre */
+        .filter-btn .count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.05);
+            color: var(--gris-texte);
+            font-size: 0.65rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--vert-fonce);
+            border-color: var(--vert-fonce);
+            color: var(--blanc);
+        }
+
+        .filter-btn.active .count {
+            background: rgba(255,255,255,0.2);
+            color: var(--blanc);
+        }
+
+        /* --- GRILLE GALERIE --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            min-height: 500px;
+        }
+
+        .gallery-item {
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .gallery-item.featured {
+            grid-column: span 2;
+            aspect-ratio: 16/9;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img { transform: scale(1.07); }
+
+        .gallery-item .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10,30,18,0.75) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 1.2rem;
+        }
+
+        .gallery-item:hover .overlay { opacity: 1; }
+
+        .gallery-item .overlay-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--blanc);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .gallery-item .cat-tag {
+            position: absolute;
+            top: 0.75rem;
+            left: 0.75rem;
+            background: var(--vert-fonce);
+            color: var(--blanc);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.25rem 0.65rem;
+            border-radius: 100px;
+            z-index: 2;
+        }
+		
+		/* --- SECTION CONTACT RAPIDE --- */
+        .contact-strip {
+            background: var(--gris-clair);
+            padding: 3rem 2rem;
+        }
+
+        .contact-strip-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-strip h3 { font-size: 1.5rem; }
+
+        .contact-strip p { color: var(--gris-texte); font-size: 0.95rem; }
+
+        .contact-strip .phone {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--vert-fonce);
+            text-decoration: none;
+            display: block;
+            transition: color 0.2s;
+        }
+
+        .contact-strip .phone:hover { color: var(--vert-vif); }
+
+        /* --- LIGHTBOX --- */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0,0,0,0.92);
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox-img { max-width: 90vw; max-height: 85vh; object-fit: contain; border-radius: var(--radius-sm); }
+        .lightbox-close { position: fixed; top: 1.5rem; right: 1.5rem; background: rgba(255,255,255,0.15); border: none; color: white; font-size: 1.5rem; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+        @media (max-width: 768px) {
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-item.featured { grid-column: span 2; }
+        }
+        @media (max-width: 480px) {
+            .gallery-grid { grid-template-columns: 1fr; }
+            .gallery-item.featured { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Logo MP Espaces Verts" class="logo-icon">
+                <div class="logo-text">
+                    <span class="brand">MP ESPACES VERTS</span>
+                    <span class="tagline">Paysagiste · Eure-et-Loir</span>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="creation.html">Création</a></li>
+                <li><a href="entretien.html">Entretien</a></li>
+                <li><a href="realisations.html">Réalisations</a></li>
+				<li><a href="galerie.html" class="active">Galerie</a></li>
+                <li><a href="contact.html" class="nav-cta">Devis gratuit</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="index.html">Accueil</a>
+            <a href="creation.html">Création & Aménagement</a>
+            <a href="entretien.html">Entretien de jardins</a>
+            <a href="realisations.html">Nos Réalisations</a>
+			<a href="galerie.html" class="active">Galerie</a>
+            <a href="contact.html">Demander un devis</a>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <span class="label-section" style="color:var(--vert-clair);">Portfolio</span>
+            <h1>Nos Travaux Finis</h1>
+            <p><em>« La meilleure publicité, c'est la satisfaction de nos clients. »</em></p>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="label-section">Galerie photos</span>
+                <div class="divider-gold"></div>
+                <h2>Découvrez nos réalisations en Eure-et-Loir</h2>
+            </div>
+
+            <div class="filter-bar" id="filter-buttons">
+                </div>
+
+            <div class="gallery-grid" id="gallery-container">
+                </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+	  <div class="footer-container">
+
+		<!-- COLONNE 1 : IDENTITÉ -->
+		<div class="footer-col">
+		  <h3>MP Espaces Verts</h3>
+
+		  <p class="footer-desc">
+			Création, aménagement paysager et entretien de jardins en Eure-et-Loir.
+			Devis gratuit, réponse sous 48h.
+		  </p>
+
+		  <p class="footer-address">
+			📍 61 rue du Gland — 28210 Saint-Laurent-la-Gâtine
+		  </p>
+
+		  <a href="tel:0237824327" class="footer-phone">
+			📞 02 37 82 43 27
+		  </a>
+
+		  <div class="footer-badge">
+			★ Adhérent UNEP
+		  </div>
+		</div>
+
+		<!-- COLONNE 2 : NAVIGATION -->
+		<div class="footer-col">
+		  <h4>Navigation</h4>
+
+		  <a href="index.html">Accueil</a>
+		  <a href="creation.html">Création & Aménagement</a>
+		  <a href="entretien.html">Entretien de jardins</a>
+		  <a href="realisations.html">Nos réalisations</a>
+		  <a href="galerie.html">Galerie</a>
+		  <a href="contact.html">Demander un devis</a>
+		</div>
+
+		<!-- COLONNE 3 : LÉGAL -->
+		<div class="footer-col">
+		  <h4>Informations légales</h4>
+
+		  <p class="footer-legal">
+			Maxime MADELAINE<br>
+			Président MP Entretien & MP Création Espaces Verts<br><br>
+
+			SAS — Capital : 7 500 €<br>
+			RCS : 480 523 471<br>
+			TVA : FR75 480523471<br><br>
+
+			Hébergement : IONOS
+		  </p>
+		</div>
+
+	  </div>
+
+	  <!-- BAS -->
+	  <div class="footer-bottom">
+		<span>© 2026 MP Espaces Verts — Tous droits réservés.</span>
+		<span>Site optimisé mobile · Eure-et-Loir</span>
+	  </div>
+	</footer>
+
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close">✕</button>
+        <img class="lightbox-img" id="lightbox-img" src="" alt="">
+    </div>
+
+    <script>
+        // 1. DONNÉES DES CHANTIERS
+        const projects = [
+            { title: "Allée en pavés granit", cat: "pavage", tag: "Pavage", img: "https://images.unsplash.com/photo-1590011532834-2939f993f503?w=1200", featured: true },
+            { title: "Massif de fleurs", cat: "jardin", tag: "Création", img: "https://images.unsplash.com/photo-1558904541-efa843a96f09?w=800", featured: false },
+            { title: "Taille de haie", cat: "entretien", tag: "Entretien", img: "https://images.unsplash.com/photo-1621932953986-15fcf084da0f?w=800", featured: false },
+            { title: "Clôture bois moderne", cat: "cloture", tag: "Clôture", img: "https://images.unsplash.com/photo-1508419262070-5893d5399587?w=800", featured: false },
+            { title: "Terrasse dalles grises", cat: "pavage", tag: "Maçonnerie", img: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800", featured: false },
+            { title: "Jardin complet", cat: "jardin", tag: "Création", img: "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=1200", featured: true },
+            { title: "Tonte de pelouse", cat: "entretien", tag: "Entretien", img: "https://images.unsplash.com/photo-1592419044706-39796d40f98c?w=800", featured: false },
+            { title: "Muret pierre", cat: "pavage", tag: "Maçonnerie", img: "https://images.unsplash.com/photo-1617175315132-0761358055a4?w=800", featured: false }
+        ];
+
+        const container = document.getElementById('gallery-container');
+        const filterBar = document.getElementById('filter-buttons');
+
+        // 2. GÉNÉRER LES BOUTONS AVEC COMPTEURS
+        function renderFilters() {
+            const categories = [
+                { id: 'all', label: 'Tous les travaux' },
+                { id: 'pavage', label: 'Pavage & Maçonnerie' },
+                { id: 'jardin', label: 'Création jardin' },
+                { id: 'entretien', label: 'Entretien' },
+                { id: 'cloture', label: 'Clôtures & Portails' }
+            ];
+
+            filterBar.innerHTML = categories.map(cat => {
+                const count = cat.id === 'all' ? projects.length : projects.filter(p => p.cat === cat.id).length;
+                return `
+                    <button class="filter-btn ${cat.id === 'all' ? 'active' : ''}" data-filter="${cat.id}">
+                        ${cat.label} <span class="count">${count}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // Ajouter les écouteurs d'événements
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderGallery(btn.getAttribute('data-filter'));
+                });
+            });
+        }
+
+        // 3. AFFICHER LA GRILLE
+        function renderGallery(filter = 'all') {
+            container.innerHTML = '';
+            const filtered = filter === 'all' ? projects : projects.filter(p => p.cat === filter);
+
+            filtered.forEach(p => {
+                const item = document.createElement('div');
+                item.className = `gallery-item ${p.featured ? 'featured' : ''}`;
+                item.onclick = () => openLightbox(p.img, p.title);
+                item.innerHTML = `
+                    <div class="cat-tag">${p.tag}</div>
+                    <img src="${p.img}" alt="${p.title}">
+                    <div class="overlay"><div class="overlay-text">${p.title}</div></div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        // 4. NAVIGATION & LIGHTBOX
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('open');
+        });
+
+        function openLightbox(src, alt) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-img').alt = alt;
+            document.getElementById('lightbox').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // Init
+        renderFilters();
+        renderGallery();
+    </script>
+</body>
+</html>

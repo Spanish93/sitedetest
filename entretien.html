@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entretien de Jardins | MP Espaces Verts — St Laurent la Gâtine (28)</title>
+    <meta name="description" content="Taille de haies, élagage, tonte, débroussaillage, arrachage de souches… MP Espaces Verts entretient votre jardin toute l'année. Crédit d'impôt 50% via UNEP.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+    <style>
+        /* --- LISTE DE PRESTATIONS ENTRETIEN --- */
+        .services-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .service-row {
+            background: var(--blanc);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .service-row:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .service-row img {
+            width: 100%;
+            height: 100%;
+            min-height: 200px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .service-row:hover img { transform: scale(1.05); }
+
+        .service-row .img-wrap { overflow: hidden; }
+
+        .service-row-body {
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .service-row-body .icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .service-row-body h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .service-row-body p {
+            color: var(--gris-texte);
+            font-size: 0.97rem;
+            line-height: 1.7;
+        }
+
+        /* --- BLOC CRÉDIT D'IMPÔT --- */
+        .fiscal-card {
+            background: linear-gradient(135deg, var(--vert-fonce), var(--vert-moyen));
+            border-radius: var(--radius);
+            padding: 3rem;
+            color: var(--blanc);
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .fiscal-card .big-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 6rem;
+            color: var(--or);
+            line-height: 1;
+            text-align: center;
+        }
+
+        .fiscal-card .big-number sup {
+            font-size: 2.5rem;
+            vertical-align: top;
+            margin-top: 0.5rem;
+            display: inline-block;
+        }
+
+        .fiscal-card h3 { color: var(--blanc); font-size: 1.6rem; margin-bottom: 0.75rem; }
+        .fiscal-card p { color: rgba(255,255,255,0.8); line-height: 1.7; margin-bottom: 1rem; }
+
+        /* --- HORAIRES --- */
+        .horaires-card {
+            background: var(--gris-clair);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            border-left: 4px solid var(--vert-vif);
+        }
+
+        .horaires-card h3 { font-size: 1.2rem; margin-bottom: 1rem; }
+
+        .horaire-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            font-size: 0.9rem;
+        }
+
+        .horaire-line:last-child { border-bottom: none; }
+
+        .horaire-line .day { font-weight: 600; color: var(--vert-fonce); }
+        .horaire-line .time { color: var(--gris-texte); font-style: italic; }
+		
+		/* --- SECTION CONTACT RAPIDE --- */
+        .contact-strip {
+            background: var(--gris-clair);
+            padding: 3rem 2rem;
+        }
+
+        .contact-strip-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-strip h3 { font-size: 1.5rem; }
+
+        .contact-strip p { color: var(--gris-texte); font-size: 0.95rem; }
+
+        .contact-strip .phone {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--vert-fonce);
+            text-decoration: none;
+            display: block;
+            transition: color 0.2s;
+        }
+
+        .contact-strip .phone:hover { color: var(--vert-vif); }
+
+        @media (max-width: 768px) {
+            .service-row { grid-template-columns: 1fr; }
+            .service-row img { min-height: 160px; max-height: 200px; }
+            .fiscal-card { grid-template-columns: 1fr; text-align: center; gap: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Logo MP Espaces Verts" class="logo-icon">
+                <div class="logo-text">
+                    <span class="brand">MP ESPACES VERTS</span>
+                    <span class="tagline">Paysagiste · Eure-et-Loir</span>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="creation.html">Création</a></li>
+                <li><a href="entretien.html" class="active">Entretien</a></li>
+                <li><a href="realisations.html">Réalisations</a></li>
+				<li><a href="galerie.html">Galerie</a></li>
+                <li><a href="contact.html" class="nav-cta">Devis gratuit</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="index.html">Accueil</a>
+            <a href="creation.html">Création & Aménagement</a>
+            <a href="entretien.html" class="active">Entretien de jardins</a>
+            <a href="realisations.html">Nos Réalisations</a>
+			<a href="galerie.html">Galerie</a>
+            <a href="contact.html">Demander un devis</a>
+        </div>
+    </nav>
+
+    <!-- EN-TÊTE PAGE -->
+    <div class="page-header">
+        <div class="container">
+            <span class="label-section" style="color:var(--vert-clair);">Services récurrents</span>
+            <h1>Entretien de Jardins</h1>
+            <p>Un jardin soigné toute l'année. Prestations ponctuelles ou contrats annuels.</p>
+        </div>
+    </div>
+
+    <!-- PRESTATIONS ENTRETIEN -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="label-section">Ce que nous faisons</span>
+                <div class="divider-gold"></div>
+                <h2>Des jardins entretenus avec soin</h2>
+            </div>
+
+            <div class="services-list">
+
+                <!-- Taille & Élagage -->
+                <div class="service-row">
+                    <div class="img-wrap">
+                        <!-- IMAGE TAILLE HAIE — remplacer l'URL -->
+                        <img src="https://images.unsplash.com/photo-1592150621744-aca64f48394a?auto=format&fit=crop&q=80&w=600" alt="Taille de haies et élagage d'arbres">
+                    </div>
+                    <div class="service-row-body">
+                        <div class="icon">✂️</div>
+                        <h3>Taille & Élagage</h3>
+                        <p>
+                            Taille de haies, d'arbustes et de rosiers pour un jardin net et structuré. Élagage d'arbres toutes hauteurs, avec sécurisation et évacuation. Abattage si nécessaire, avec rognage de souche.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tonte & Débroussaillage -->
+                <div class="service-row">
+                    <div class="img-wrap">
+                        <!-- IMAGE TONTE — remplacer l'URL -->
+                        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&q=80&w=600" alt="Tonte de pelouse et débroussaillage">
+                    </div>
+                    <div class="service-row-body">
+                        <div class="icon">🌿</div>
+                        <h3>Tonte & Débroussaillage</h3>
+                        <p>
+                            Entretien régulier de vos pelouses au fil des saisons. Remise en état de terrains en friche, débroussaillage de parcs et grandes surfaces. Interventions ponctuelles ou contrats d'entretien annuels.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Nettoyage & Évacuation -->
+                <div class="service-row">
+                    <div class="img-wrap">
+                        <!-- IMAGE NETTOYAGE — remplacer l'URL -->
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&q=80&w=600" alt="Nettoyage jardin arrachage de souches évacuation">
+                    </div>
+                    <div class="service-row-body">
+                        <div class="icon">🪣</div>
+                        <h3>Nettoyage & Évacuation</h3>
+                        <p>
+                            Arrachage et rognage de souches, ramassage et évacuation systématique de tous les déchets verts vers des centres de traitement agréés. Pas de dépôt sauvage, tout est tracé.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CRÉDIT D'IMPÔT -->
+    <section style="padding:0 0 6rem;">
+        <div class="container">
+            <div class="section-header">
+                <span class="label-section">Avantage fiscal</span>
+                <div class="divider-gold"></div>
+                <h2>50% de crédit d'impôt sur votre entretien</h2>
+            </div>
+
+            <div class="fiscal-card">
+                <div>
+                    <div class="big-number">50<sup>%</sup></div>
+                    <div style="font-family:'Montserrat',sans-serif; font-size:0.7rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--vert-clair); text-align:center; margin-top:0.5rem;">Crédit d'impôt</div>
+                </div>
+                <div>
+                    <h3>Adhérent UNEP — Services à la personne</h3>
+                    <p>
+                        En tant qu'entreprise adhérente <strong>UNEP (Les Entreprises du Paysage)</strong>, toutes nos prestations d'entretien de jardins réalisées à domicile ouvrent droit à un <strong>crédit d'impôt de 50%</strong> dans le cadre du dispositif des services à la personne (article 199 sexdecies du CGI).
+                    </p>
+                    <p>
+                        Concrètement : pour 1 000€ de prestations d'entretien, vous ne payez effectivement que <strong>500€</strong> après réduction fiscale. Nous vous fournissons toutes les attestations nécessaires pour votre déclaration d'impôts.
+                    </p>
+                    <a href="contact.html" class="btn btn-gold">En profiter — Demander un devis →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HORAIRES -->
+    <section style="padding:0 0 6rem;">
+        <div class="container">
+            <div style="max-width:500px; margin:0 auto;">
+                <div class="section-header" style="text-align:center;">
+                    <span class="label-section">Disponibilités</span>
+                    <div class="divider-gold" style="margin:1rem auto;"></div>
+                    <h2>Nos horaires d'intervention</h2>
+                </div>
+                <div class="horaires-card">
+                    <h3>📅 Interventions terrain</h3>
+                    <div class="horaire-line">
+                        <span class="day">Lundi → Vendredi</span>
+                        <span class="time">7h45 → 18h00</span>
+                    </div>
+                    <div class="horaire-line">
+                        <span class="day">Samedi & Dimanche</span>
+                        <span class="time">Fermé</span>
+                    </div>
+                </div>
+                <div class="horaires-card" style="margin-top:1rem; border-left-color:var(--or);">
+                    <h3>📞 Accueil téléphonique</h3>
+                    <div class="horaire-line">
+                        <span class="day">Lundi → Vendredi</span>
+                        <span class="time">9h00 → 16h30</span>
+                    </div>
+                    <div style="margin-top:1rem; text-align:center;">
+                        <a href="tel:0237824327" style="font-family:'Montserrat',sans-serif; font-size:1.4rem; font-weight:800; color:var(--vert-fonce); text-decoration:none;">02 37 82 43 27</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="contact-strip" style="background:var(--gris-clair);">
+        <div class="contact-strip-inner">
+            <div>
+                <h3>Besoin d'un entretien régulier ?</h3>
+                <p>Contrat annuel ou prestation ponctuelle — nous nous adaptons.</p>
+            </div>
+            <div style="text-align:center;">
+                <a href="tel:0237824327" class="phone">02 37 82 43 27</a>
+            </div>
+            <a href="contact.html" class="btn btn-primary">Demander un devis →</a>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+	  <div class="footer-container">
+
+		<!-- COLONNE 1 : IDENTITÉ -->
+		<div class="footer-col">
+		  <h3>MP Espaces Verts</h3>
+
+		  <p class="footer-desc">
+			Création, aménagement paysager et entretien de jardins en Eure-et-Loir.
+			Devis gratuit, réponse sous 48h.
+		  </p>
+
+		  <p class="footer-address">
+			📍 61 rue du Gland — 28210 Saint-Laurent-la-Gâtine
+		  </p>
+
+		  <a href="tel:0237824327" class="footer-phone">
+			📞 02 37 82 43 27
+		  </a>
+
+		  <div class="footer-badge">
+			★ Adhérent UNEP
+		  </div>
+		</div>
+
+		<!-- COLONNE 2 : NAVIGATION -->
+		<div class="footer-col">
+		  <h4>Navigation</h4>
+
+		  <a href="index.html">Accueil</a>
+		  <a href="creation.html">Création & Aménagement</a>
+		  <a href="entretien.html">Entretien de jardins</a>
+		  <a href="realisations.html">Nos réalisations</a>
+		  <a href="galerie.html">Galerie</a>
+		  <a href="contact.html">Demander un devis</a>
+		</div>
+
+		<!-- COLONNE 3 : LÉGAL -->
+		<div class="footer-col">
+		  <h4>Informations légales</h4>
+
+		  <p class="footer-legal">
+			Maxime MADELAINE<br>
+			Président MP Entretien & MP Création Espaces Verts<br><br>
+
+			SAS — Capital : 7 500 €<br>
+			RCS : 480 523 471<br>
+			TVA : FR75 480523471<br><br>
+
+			Hébergement : IONOS
+		  </p>
+		</div>
+
+	  </div>
+
+	  <!-- BAS -->
+	  <div class="footer-bottom">
+		<span>© 2026 MP Espaces Verts — Tous droits réservés.</span>
+		<span>Site optimisé mobile · Eure-et-Loir</span>
+	  </div>
+	</footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('open');
+        });
+    </script>
+</body>
+</html>

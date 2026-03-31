@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact & Devis Gratuit | MP Espaces Verts — St Laurent la Gâtine (28)</title>
+    <meta name="description" content="Contactez MP Espaces Verts pour un devis gratuit. Réponse sous 48h. Tél : 02 37 82 43 27. 61 rue du Gland, 28210 St Laurent la Gâtine.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+    <style>
+        /* --- LAYOUT CONTACT --- */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        /* --- FORMULAIRE --- */
+        .form-card {
+            background: var(--blanc);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            padding: 2.5rem;
+        }
+
+        .form-card h2 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .form-card .sub { font-size: 0.9rem; color: var(--gris-texte); font-style: italic; margin-bottom: 2rem; }
+
+        .form-group { margin-bottom: 1.4rem; }
+
+        .form-group label {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--vert-fonce);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1.1rem;
+            border: 2px solid var(--gris-clair);
+            border-radius: var(--radius-sm);
+            background: var(--blanc);
+            font-family: 'EB Garamond', serif;
+            font-size: 1rem;
+            color: var(--noir);
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--vert-vif);
+            box-shadow: 0 0 0 4px rgba(64,145,108,0.12);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 130px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .rgpd-notice {
+            font-size: 0.78rem;
+            color: var(--gris-texte);
+            line-height: 1.5;
+            margin-top: 1rem;
+            padding: 0.75rem;
+            background: var(--gris-clair);
+            border-radius: var(--radius-sm);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--vert-fonce);
+            color: var(--blanc);
+            border: none;
+            border-radius: 100px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--vert-vif);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(64,145,108,0.3);
+        }
+
+        /* --- SIDEBAR CONTACT --- */
+        .contact-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .info-card {
+            background: var(--blanc);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 1.8rem;
+            border-top: 4px solid var(--vert-vif);
+        }
+
+        .info-card.gold { border-top-color: var(--or); }
+
+        .info-card h3 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-card p {
+            font-size: 0.9rem;
+            color: var(--gris-texte);
+            line-height: 1.7;
+        }
+
+        .phone-link {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--vert-fonce);
+            text-decoration: none;
+            margin-top: 0.5rem;
+            transition: color 0.2s;
+        }
+
+        .phone-link:hover { color: var(--vert-vif); }
+
+        .address-block {
+            font-size: 0.9rem;
+            line-height: 1.9;
+            color: var(--gris-texte);
+        }
+
+        .legal-block {
+            background: var(--gris-clair);
+            border-radius: var(--radius);
+            padding: 1.8rem;
+        }
+
+        .legal-block h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gris-texte);
+            margin-bottom: 1rem;
+        }
+
+        .legal-block p, .legal-block li {
+            font-size: 0.8rem;
+            color: var(--gris-texte);
+            line-height: 1.65;
+        }
+
+        .legal-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.5rem;
+        }
+
+        .legal-table td {
+            padding: 0.4rem 0;
+            font-size: 0.8rem;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            color: var(--gris-texte);
+        }
+
+        .legal-table td:first-child {
+            font-weight: 600;
+            color: var(--vert-fonce);
+            width: 45%;
+        }
+
+        @media (max-width: 900px) {
+            .contact-layout { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Logo MP Espaces Verts" class="logo-icon">
+                <div class="logo-text">
+                    <span class="brand">MP ESPACES VERTS</span>
+                    <span class="tagline">Paysagiste · Eure-et-Loir</span>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="creation.html">Création</a></li>
+                <li><a href="entretien.html">Entretien</a></li>
+                <li><a href="realisations.html">Réalisations</a></li>
+				<li><a href="galerie.html">Galerie</a></li>
+                <li><a href="contact.html" class="nav-cta active">Devis gratuit</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="index.html">Accueil</a>
+            <a href="creation.html">Création & Aménagement</a>
+            <a href="entretien.html">Entretien de jardins</a>
+            <a href="realisations.html">Nos Réalisations</a>
+			<a href="galerie.html">Galerie</a>
+            <a href="contact.html" class="active">Demander un devis</a>
+        </div>
+    </nav>
+
+    <!-- EN-TÊTE PAGE -->
+    <div class="page-header">
+        <div class="container">
+            <span class="label-section" style="color:var(--vert-clair);">Gratuit & Sans engagement</span>
+            <h1>Demander un devis</h1>
+            <p>Réponse de Maxime MADELAINE sous 48h maximum.</p>
+        </div>
+    </div>
+
+    <!-- LAYOUT CONTACT -->
+    <section class="section">
+        <div class="container">
+            <div class="contact-layout">
+
+                <!-- FORMULAIRE -->
+                <div class="form-card">
+                    <h2>Votre projet en quelques mots</h2>
+                    <p class="sub">Tous les champs marqués * sont obligatoires. Vos données ne sont pas revendues.</p>
+
+                    <!--
+                        ============================================================
+                        FORMULAIRE — action pointe vers contact.php
+                        Le fichier contact.php doit être dans le même dossier.
+                        Configurer l'adresse e-mail dans contact.php.
+                        ============================================================
+                    -->
+                    <form action="contact.php" method="POST" onsubmit="return validateForm()">
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nom">Votre Nom *</label>
+                                <input type="text" id="nom" name="nom" required placeholder="Dupont">
+                            </div>
+                            <div class="form-group">
+                                <label for="prenom">Votre Prénom</label>
+                                <input type="text" id="prenom" name="prenom" placeholder="Jean">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Adresse e-mail *</label>
+                                <input type="email" id="email" name="email" required placeholder="jean@email.fr">
+                            </div>
+                            <div class="form-group">
+                                <label for="telephone">Téléphone *</label>
+                                <input type="tel" id="telephone" name="telephone" required placeholder="06 XX XX XX XX">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="adresse">Adresse du chantier</label>
+                            <input type="text" id="adresse" name="adresse" placeholder="Rue, Ville, Code postal">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="type_prestation">Type de prestation *</label>
+                            <select id="type_prestation" name="type_prestation" required>
+                                <option value="">— Sélectionner —</option>
+                                <option value="Création jardin">Création / Aménagement de jardin</option>
+                                <option value="Entretien jardin">Entretien de jardin</option>
+                                <option value="Maçonnerie paysagère">Maçonnerie paysagère (pavés, dallage…)</option>
+                                <option value="Clôture portail">Clôture & Portail</option>
+                                <option value="Engazonnement">Engazonnement</option>
+                                <option value="Taille élagage">Taille & Élagage</option>
+                                <option value="Autre">Autre / Je ne sais pas encore</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Description de votre projet *</label>
+                            <textarea id="message" name="message" required placeholder="Ex : je souhaite faire poser une allée en pavés sur environ 50m², remplacer ma haie de thuyas, faire tailler 3 arbres…"></textarea>
+                        </div>
+
+                        <!-- Case RGPD obligatoire -->
+                        <div class="form-group" style="display:flex; align-items:flex-start; gap:0.75rem;">
+                            <input type="checkbox" id="rgpd" name="rgpd" required style="width:auto; margin-top:4px; flex-shrink:0;">
+                            <label for="rgpd" style="font-size:0.78rem; font-weight:400; text-transform:none; letter-spacing:0; color:var(--gris-texte); cursor:pointer;">
+                                J'accepte que mes données soient utilisées pour traiter ma demande de devis, conformément à la loi « Informatique et Libertés » du 6 janvier 1978 et au RGPD. Ces données ne seront pas revendues. *
+                            </label>
+                        </div>
+
+                        <button type="submit" class="submit-btn">📨 Envoyer ma demande de devis →</button>
+                    </form>
+                </div>
+
+                <!-- SIDEBAR -->
+                <div class="contact-sidebar">
+
+                    <!-- Téléphone -->
+                    <div class="info-card">
+                        <h3>📞 Urgence ou question ?</h3>
+                        <!-- TÉLÉPHONE — modifier ici -->
+                        <a href="tel:0237824327" class="phone-link">02 37 82 43 27</a>
+                        <p style="margin-top:0.5rem;">Accueil téléphonique du lundi au vendredi, de 9h00 à 16h30.</p>
+                    </div>
+
+                    <!-- Adresse -->
+                    <div class="info-card">
+                        <h3>📍 Coordonnées</h3>
+                        <div class="address-block">
+                            <!-- ADRESSE — modifier ici -->
+                            <strong>MP Espaces Verts</strong><br>
+                            Maxime MADELAINE<br>
+                            61 rue du Gland<br>
+                            28210 St Laurent la Gâtine<br>
+                        </div>
+                    </div>
+
+                    <!-- Zone d'activité -->
+                    <div class="info-card gold">
+                        <h3>🗺️ Zone d'intervention</h3>
+                        <p>
+                            Nous intervenons principalement à <strong>St Laurent la Gâtine</strong> et dans un <strong>rayon de 30 km</strong> aux alentours, en Eure-et-Loir (28).
+                        </p>
+                        <p style="margin-top:0.75rem; font-size:0.82rem;">
+                            Secteurs couverts : Bonneval, Châteaudun, Illiers-Combray, Maintenon, Chartres… N'hésitez pas à nous appeler si vous avez un doute.
+                        </p>
+                    </div>
+
+                    <!-- Horaires -->
+                    <div class="info-card">
+                        <h3>🕐 Horaires d'intervention</h3>
+                        <p><strong>Lundi → Vendredi</strong><br>7h45 à 18h00</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- MENTIONS LÉGALES & RGPD -->
+            <div class="legal-block" style="margin-top:3rem;">
+                <h3>Informations légales & Protection des données (RGPD)</h3>
+                <p>
+                    Les informations recueillies font l'objet d'un traitement informatique destiné à répondre à votre demande de devis. Les destinataires des données sont : M. Madelaine, président MP Entretien Espaces Verts et MP Création Espaces Verts, et Mme Evrard, secrétaire. Conformément à la loi « Informatique et libertés » du 6 janvier 1978 modifiée, vous bénéficiez d'un droit d'accès, de rectification et d'opposition aux données vous concernant, en adressant votre demande à l'adresse ci-dessous.
+                </p>
+                <table class="legal-table" style="margin-top:1rem;">
+                    <tr><td>Société</td><td>MP Entretien Espaces Verts / MP Création Espaces Verts</td></tr>
+                    <tr><td>Président</td><td>Maxime MADELAINE</td></tr>
+                    <tr><td>Forme juridique</td><td>SAS — Capital 7 500 €</td></tr>
+                    <tr><td>RCS</td><td>480 523 471</td></tr>
+                    <tr><td>N° TVA intracommunautaire</td><td>FR75 480523471</td></tr>
+                    <tr><td>Enregistrement CNIL</td><td>N° 1835526 v0 — 12/02/2015</td></tr>
+                    <tr><td>Hébergement</td><td>IONOS</td></tr>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+	  <div class="footer-container">
+
+		<!-- COLONNE 1 : IDENTITÉ -->
+		<div class="footer-col">
+		  <h3>MP Espaces Verts</h3>
+
+		  <p class="footer-desc">
+			Création, aménagement paysager et entretien de jardins en Eure-et-Loir.
+			Devis gratuit, réponse sous 48h.
+		  </p>
+
+		  <p class="footer-address">
+			📍 61 rue du Gland — 28210 Saint-Laurent-la-Gâtine
+		  </p>
+
+		  <a href="tel:0237824327" class="footer-phone">
+			📞 02 37 82 43 27
+		  </a>
+
+		  <div class="footer-badge">
+			★ Adhérent UNEP
+		  </div>
+		</div>
+
+		<!-- COLONNE 2 : NAVIGATION -->
+		<div class="footer-col">
+		  <h4>Navigation</h4>
+
+		  <a href="index.html">Accueil</a>
+		  <a href="creation.html">Création & Aménagement</a>
+		  <a href="entretien.html">Entretien de jardins</a>
+		  <a href="realisations.html">Nos réalisations</a>
+		  <a href="galerie.html">Galerie</a>
+		  <a href="contact.html">Demander un devis</a>
+		</div>
+
+		<!-- COLONNE 3 : LÉGAL -->
+		<div class="footer-col">
+		  <h4>Informations légales</h4>
+
+		  <p class="footer-legal">
+			Maxime MADELAINE<br>
+			Président MP Entretien & MP Création Espaces Verts<br><br>
+
+			SAS — Capital : 7 500 €<br>
+			RCS : 480 523 471<br>
+			TVA : FR75 480523471<br><br>
+
+			Hébergement : IONOS
+		  </p>
+		</div>
+
+	  </div>
+
+	  <!-- BAS -->
+	  <div class="footer-bottom">
+		<span>© 2026 MP Espaces Verts — Tous droits réservés.</span>
+		<span>Site optimisé mobile · Eure-et-Loir</span>
+	  </div>
+	</footer>
+
+    <script>
+        // Menu mobile
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('open');
+        });
+
+        // Validation simple côté client avant envoi
+        function validateForm() {
+            const rgpd = document.getElementById('rgpd');
+            if (!rgpd.checked) {
+                alert('Merci de cocher la case de consentement RGPD pour envoyer votre demande.');
+                return false;
+            }
+            return true;
+        }
+    </script>
+</body>
+</html>

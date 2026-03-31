@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- ======================================================
+         TITRE DE L'ONGLET NAVIGATEUR — modifier ici
+    ====================================================== -->
+    <title>MP Espaces Verts | Paysagiste à St Laurent la Gâtine (28)</title>
+    <meta name="description" content="MP Espaces Verts – Création, aménagement paysager et entretien de jardins à St Laurent la Gâtine et dans un rayon de 30 km. Adhérent UNEP. Devis gratuit.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Feuille de style partagée (nav, footer, variables) -->
+    <link rel="stylesheet" href="shared.css">
+
+    <style>
+        /* =============================================
+           STYLES SPÉCIFIQUES À L'ACCUEIL
+        ============================================= */
+
+        /* --- HERO --- */
+        .hero {
+            position: relative;
+            min-height: 92vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            /* IMAGE HERO — remplacer l'URL par votre propre photo de jardin */
+            background-image: url('https://images.unsplash.com/photo-1558904541-efa843a96f09?auto=format&fit=crop&q=85&w=1920');
+            background-size: cover;
+            background-position: center;
+            transform: scale(1.04);
+            animation: slowZoom 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes slowZoom {
+            from { transform: scale(1.04); }
+            to   { transform: scale(1.10); }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(10, 30, 18, 0.78) 0%,
+                rgba(26, 58, 42, 0.55) 50%,
+                rgba(10, 30, 18, 0.65) 100%
+            );
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            /* Espace en bas pour ne jamais chevaucher les stats pills */
+            padding-bottom: 7rem;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.25);
+            padding: 0.45rem 1rem;
+            border-radius: 100px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--vert-clair);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            animation: fadeInDown 0.8s ease both;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 7vw, 5.5rem);
+            color: var(--blanc);
+            font-style: italic;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: fadeInDown 0.8s 0.15s ease both;
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            color: var(--vert-clair);
+        }
+
+        .hero-desc {
+            font-size: 1.15rem;
+            color: rgba(255,255,255,0.8);
+            max-width: 540px;
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+            animation: fadeInDown 0.8s 0.3s ease both;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            animation: fadeInDown 0.8s 0.45s ease both;
+        }
+
+        .hero-stats {
+            position: absolute;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            gap: 0.5rem;
+            animation: fadeInUp 1s 0.6s ease both;
+            /* On évite tout chevauchement avec le contenu principal */
+            max-width: calc(100% - 4rem);
+            pointer-events: none; /* pas de blocage accidentel */
+        }
+
+        .hero-stats .stat-pill {
+            pointer-events: all;
+        }
+
+        .stat-pill {
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 1rem;
+            padding: 0.75rem 1.2rem;
+            text-align: center;
+            color: var(--blanc);
+        }
+
+        .stat-pill .number {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--vert-clair);
+            display: block;
+            line-height: 1;
+        }
+
+        .stat-pill .label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.65);
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- BANDE ARGUMENTS RAPIDES --- */
+        .trust-bar {
+            background: var(--vert-fonce);
+            padding: 1.2rem 0;
+        }
+
+        .trust-bar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: rgba(255,255,255,0.85);
+            letter-spacing: 0.05em;
+        }
+
+        .trust-item span.dot {
+            width: 6px;
+            height: 6px;
+            background: var(--vert-clair);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* --- SECTION SERVICES CARDS --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: var(--blanc);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .service-card-img {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .service-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .service-card:hover .service-card-img img {
+            transform: scale(1.07);
+        }
+
+        .service-card-img .tag {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--vert-fonce);
+            color: var(--blanc);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 0.3rem 0.8rem;
+            border-radius: 100px;
+        }
+
+        .service-card-body {
+            padding: 1.8rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card-body h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .service-card-body p {
+            font-size: 0.92rem;
+            color: var(--gris-texte);
+            line-height: 1.65;
+            flex: 1;
+            margin-bottom: 1.4rem;
+        }
+
+        .service-link {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--vert-vif);
+            text-decoration: none;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: gap 0.2s;
+        }
+
+        .service-link:hover { gap: 0.8rem; }
+
+        /* --- SECTION À PROPOS --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-img-wrap {
+            position: relative;
+        }
+
+        .about-img-main {
+            width: 100%;
+            height: 520px;
+            object-fit: cover;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            display: block;
+        }
+
+        .about-img-accent {
+            position: absolute;
+            width: 55%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+            border: 5px solid var(--blanc);
+            box-shadow: var(--shadow);
+            bottom: -2rem;
+            right: -2rem;
+        }
+
+        .about-content h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); margin-bottom: 1rem; }
+
+        .about-content p { margin-bottom: 1.5rem; font-size: 1rem; }
+
+        .about-features { list-style: none; margin-bottom: 2rem; }
+
+        .about-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--gris-clair);
+            font-size: 0.95rem;
+        }
+
+        .about-features li .check {
+            width: 22px;
+            height: 22px;
+            background: var(--vert-vif);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.6rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* --- SECTION UNEP / CRÉDIT IMPÔT --- */
+        .fiscal-band {
+            background: linear-gradient(135deg, var(--vert-fonce) 0%, var(--vert-moyen) 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            color: var(--blanc);
+        }
+
+        .fiscal-band h2 { color: var(--blanc); font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 0.75rem; }
+
+        .fiscal-band p { color: rgba(255,255,255,0.8); max-width: 600px; margin: 0 auto 2rem; font-size: 1.05rem; }
+
+        .fiscal-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            color: var(--or);
+            line-height: 1;
+            display: block;
+        }
+
+        .fiscal-desc {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--vert-clair);
+        }
+
+        /* --- SECTION CONTACT RAPIDE --- */
+        .contact-strip {
+            background: var(--gris-clair);
+            padding: 3rem 2rem;
+        }
+
+        .contact-strip-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-strip h3 { font-size: 1.5rem; }
+
+        .contact-strip p { color: var(--gris-texte); font-size: 0.95rem; }
+
+        .contact-strip .phone {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--vert-fonce);
+            text-decoration: none;
+            display: block;
+            transition: color 0.2s;
+        }
+
+        .contact-strip .phone:hover { color: var(--vert-vif); }
+
+        @media (max-width: 900px) {
+            .services-grid { grid-template-columns: 1fr; }
+            .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .about-img-accent { display: none; }
+            .hero-stats { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =============== NAVIGATION =============== -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Logo MP Espaces Verts" class="logo-icon">
+                <div class="logo-text">
+                    <span class="brand">MP ESPACES VERTS</span>
+                    <span class="tagline">Paysagiste · Eure-et-Loir</span>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Accueil</a></li>
+                <li><a href="creation.html">Création</a></li>
+                <li><a href="entretien.html">Entretien</a></li>
+                <li><a href="realisations.html">Réalisations</a></li>
+				<li><a href="galerie.html">Galerie</a></li>
+                <li><a href="contact.html" class="nav-cta">Devis gratuit</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="index.html" class="active">Accueil</a>
+            <a href="creation.html">Création & Aménagement</a>
+            <a href="entretien.html">Entretien de jardins</a>
+            <a href="realisations.html">Nos Réalisations</a>
+			<a href="galerie.html">Galerie</a>
+            <a href="contact.html">Demander un devis</a>
+        </div>
+    </nav>
+
+    <!-- =============== HERO =============== -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">🌿 Paysagiste · Eure-et-Loir (28)</div>
+            <h1>Votre jardin,<br><em>notre passion</em></h1>
+            <p class="hero-desc">
+                Création, aménagement paysager et entretien de jardins en Eure-et-Loir.
+                Équipes qualifiées, matériel professionnel, devis gratuit sous 48h.
+            </p>
+            <div class="hero-actions">
+                <a href="contact.html" class="btn btn-primary">Demander un devis gratuit →</a>
+                <a href="realisations.html" class="btn btn-outline">Voir nos réalisations</a>
+            </div>
+        </div>
+
+        <!-- Chiffres clés discrets en bas à droite -->
+        <div class="hero-stats">
+            <div class="stat-pill">
+                <span class="number">30<sup style="font-size:1rem">km</sup></span>
+                <span class="label">Zone d'action</span>
+            </div>
+            <div class="stat-pill">
+                <span class="number">50<sup style="font-size:1rem">%</sup></span>
+                <span class="label">Crédit d'impôt</span>
+            </div>
+            <div class="stat-pill">
+                <span class="number">48h</span>
+                <span class="label">Délai devis</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============== BARRE ARGUMENTS =============== -->
+    <div class="trust-bar">
+        <div class="trust-bar-inner">
+            <div class="trust-item"><span class="dot"></span> Adhérent UNEP</div>
+            <div class="trust-item"><span class="dot"></span> Équipes qualifiées & matériel pro</div>
+            <div class="trust-item"><span class="dot"></span> Devis gratuit sous 48h</div>
+            <div class="trust-item"><span class="dot"></span> Crédit d'impôt 50% sur entretien</div>
+            <div class="trust-item"><span class="dot"></span> Zone 30 km autour de St Laurent la Gâtine</div>
+        </div>
+    </div>
+
+    <!-- =============== SERVICES =============== -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="label-section">Nos expertises</span>
+                <div class="divider-gold"></div>
+                <h2>Des prestations complètes pour votre extérieur</h2>
+            </div>
+
+            <div class="services-grid">
+
+                <!-- Carte 1 — Création -->
+                <div class="service-card">
+                    <div class="service-card-img">
+                        <!-- IMAGE CRÉATION — remplacer l'URL -->
+                        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&q=80&w=800" alt="Aménagement paysager et création de jardin">
+                        <span class="tag">Création</span>
+                    </div>
+                    <div class="service-card-body">
+                        <h3>Création & Aménagement</h3>
+                        <p>Allées, terrasses, murs, murets, portails, clôtures, engazonnements, plantations, bassins, arrosage intégré, carrés de potager… Nous créons votre extérieur de A à Z.</p>
+                        <a href="creation.html" class="service-link">Découvrir ›</a>
+                    </div>
+                </div>
+
+                <!-- Carte 2 — Entretien -->
+                <div class="service-card">
+                    <div class="service-card-img">
+                        <!-- IMAGE ENTRETIEN — remplacer l'URL -->
+                        <img src="https://images.unsplash.com/photo-1592150621744-aca64f48394a?auto=format&fit=crop&q=80&w=800" alt="Entretien de jardin taille haie tonte">
+                        <span class="tag">Entretien</span>
+                    </div>
+                    <div class="service-card-body">
+                        <h3>Entretien de Jardins</h3>
+                        <p>Taille de haies et arbustes, élagage d'arbres toutes hauteurs, tonte, débroussaillage, arrachage et rognage de souches, évacuation des déchets verts.</p>
+                        <a href="entretien.html" class="service-link">Découvrir ›</a>
+                    </div>
+                </div>
+
+                <!-- Carte 3 — Maçonnerie paysagère -->
+                <div class="service-card">
+                    <div class="service-card-img">
+                        <!-- IMAGE MAÇONNERIE — remplacer l'URL -->
+                        <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&q=80&w=800" alt="Maçonnerie paysagère pavés terrasse">
+                        <span class="tag">Maçonnerie</span>
+                    </div>
+                    <div class="service-card-body">
+                        <h3>Maçonnerie Paysagère</h3>
+                        <p>Pose de pavés, dallage, retenues de terre, escaliers en pierre ou béton. Nos équipes maîtrisent l'ensemble des ouvrages de maçonnerie liés au jardin.</p>
+                        <a href="creation.html" class="service-link">Découvrir ›</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =============== À PROPOS =============== -->
+    <section class="section" style="background: var(--gris-clair);">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img-wrap">
+                    <!-- IMAGE ÉQUIPE PRINCIPALE — remplacer l'URL -->
+                    <img class="about-img-main" src="https://images.unsplash.com/photo-1586771107445-d3ca888129ff?auto=format&fit=crop&q=80&w=900" alt="Maxime Madelaine paysagiste MP Espaces Verts">
+                    <!-- IMAGE SECONDAIRE EN SURIMPRESSION — remplacer l'URL -->
+                    <img class="about-img-accent" src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&q=80&w=500" alt="Réalisation jardin">
+                </div>
+                <div class="about-content">
+                    <span class="label-section">Qui sommes-nous ?</span>
+                    <div class="divider-gold"></div>
+                    <h2>Un paysagiste passionné à votre service</h2>
+                    <p>
+                        <strong>Maxime Madelaine</strong>, président de MP Entretien Espaces Verts et MP Création Espaces Verts, accompagne les particuliers dans la transformation et l'entretien de leurs extérieurs depuis des années.
+                    </p>
+                    <p>
+                        Basés au <strong>61 rue du Gland, 28210 St Laurent la Gâtine</strong>, nous intervenons dans un rayon de 30 km aux alentours. Notre engagement : un travail soigné, un matériel professionnel, et une écoute attentive de vos besoins.
+                    </p>
+                    <ul class="about-features">
+                        <li>
+                            <div class="check">✓</div>
+                            <span>Adhérent <strong>UNEP</strong> — Les Entreprises du Paysage</span>
+                        </li>
+                        <li>
+                            <div class="check">✓</div>
+                            <span>Équipe qualifiée avec matériel professionnel de pointe</span>
+                        </li>
+                        <li>
+                            <div class="check">✓</div>
+                            <span>Respect de l'environnement et des saisons</span>
+                        </li>
+                        <li>
+                            <div class="check">✓</div>
+                            <span>Déchets verts évacués vers des centres de traitement agréés</span>
+                        </li>
+                        <li>
+                            <div class="check">✓</div>
+                            <span>Accueil téléphonique du lundi au vendredi, 9h–16h30</span>
+                        </li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-primary">Nous contacter →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============== BANDE CRÉDIT D'IMPÔT =============== -->
+    <div class="fiscal-band">
+        <span class="fiscal-number">50%</span>
+        <span class="fiscal-desc">Crédit d'impôt sur les prestations d'entretien</span>
+        <h2 style="margin-top:1rem;">Réduisez vos factures de moitié</h2>
+        <p>
+            En tant qu'adhérent <strong>UNEP</strong>, toutes nos prestations d'entretien à domicile ouvrent droit à un crédit d'impôt de 50% via le dispositif des services à la personne.
+        </p>
+        <a href="entretien.html" class="btn btn-gold">En savoir plus sur l'avantage fiscal →</a>
+    </div>
+
+    <!-- =============== BANDE CONTACT RAPIDE =============== -->
+    <div class="contact-strip">
+        <div class="contact-strip-inner">
+            <div>
+                <h3>Prêt à transformer votre jardin ?</h3>
+                <p>Interventions du lundi au vendredi, de 7h45 à 18h00.</p>
+            </div>
+            <div style="text-align:center;">
+                <!-- NUMÉRO DE TÉLÉPHONE — modifier ici -->
+                <a href="tel:0237824327" class="phone">02 37 82 43 27</a>
+                <small style="display:block; color:var(--gris-texte); font-size:0.78rem; margin-top:0.3rem;">Appel local · Du lundi au vendredi</small>
+            </div>
+            <a href="contact.html" class="btn btn-primary">Demander un devis en ligne →</a>
+        </div>
+    </div>
+
+    <!-- =============== FOOTER =============== -->
+	
+	<footer class="footer">
+	  <div class="footer-container">
+
+		<!-- COLONNE 1 : IDENTITÉ -->
+		<div class="footer-col">
+		  <h3>MP Espaces Verts</h3>
+
+		  <p class="footer-desc">
+			Création, aménagement paysager et entretien de jardins en Eure-et-Loir.
+			Devis gratuit, réponse sous 48h.
+		  </p>
+
+		  <p class="footer-address">
+			📍 61 rue du Gland — 28210 Saint-Laurent-la-Gâtine
+		  </p>
+
+		  <a href="tel:0237824327" class="footer-phone">
+			📞 02 37 82 43 27
+		  </a>
+
+		  <div class="footer-badge">
+			★ Adhérent UNEP
+		  </div>
+		</div>
+
+		<!-- COLONNE 2 : NAVIGATION -->
+		<div class="footer-col">
+		  <h4>Navigation</h4>
+
+		  <a href="index.html">Accueil</a>
+		  <a href="creation.html">Création & Aménagement</a>
+		  <a href="entretien.html">Entretien de jardins</a>
+		  <a href="realisations.html">Nos réalisations</a>
+		  <a href="galerie.html">Galerie</a>
+		  <a href="contact.html">Demander un devis</a>
+		</div>
+
+		<!-- COLONNE 3 : LÉGAL -->
+		<div class="footer-col">
+		  <h4>Informations légales</h4>
+
+		  <p class="footer-legal">
+			Maxime MADELAINE<br>
+			Président MP Entretien & MP Création Espaces Verts<br><br>
+
+			SAS — Capital : 7 500 €<br>
+			RCS : 480 523 471<br>
+			TVA : FR75 480523471<br><br>
+
+			Hébergement : IONOS
+		  </p>
+		</div>
+
+	  </div>
+
+	  <!-- BAS -->
+	  <div class="footer-bottom">
+		<span>© 2026 MP Espaces Verts — Tous droits réservés.</span>
+		<span>Site optimisé mobile · Eure-et-Loir</span>
+	  </div>
+	</footer>
+
+    <script>
+        // Menu hamburger mobile
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('open');
+        });
+    </script>
+</body>
+</html>

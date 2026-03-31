@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Réalisations | MP Espaces Verts — Galerie de travaux</title>
+    <meta name="description" content="Galerie photo de travaux réalisés par MP Espaces Verts : jardins créés, terrasses posées, haies taillées, pavés, clôtures… Découvrez nos chantiers en Eure-et-Loir.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+    <style>
+        /* --- FILTRES GALERIE --- */
+        .filter-bar {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.2rem;
+            border-radius: 100px;
+            border: 2px solid var(--gris-clair);
+            background: var(--blanc);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--gris-texte);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--vert-fonce);
+            border-color: var(--vert-fonce);
+            color: var(--blanc);
+        }
+
+        /* --- GRILLE GALERIE --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        /* Mise en valeur de certaines photos (doublées en largeur) */
+        .gallery-item {
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+        }
+
+        .gallery-item.featured {
+            grid-column: span 2;
+            aspect-ratio: 16/9;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img { transform: scale(1.07); }
+
+        .gallery-item .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10,30,18,0.75) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 1.2rem;
+        }
+
+        .gallery-item:hover .overlay { opacity: 1; }
+
+        .gallery-item .overlay-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--blanc);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .gallery-item .cat-tag {
+            position: absolute;
+            top: 0.75rem;
+            left: 0.75rem;
+            background: var(--vert-fonce);
+            color: var(--blanc);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.25rem 0.65rem;
+            border-radius: 100px;
+        }
+
+        /* --- LIGHTBOX --- */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0,0,0,0.92);
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .lightbox.open { display: flex; }
+
+        .lightbox-img {
+            max-width: 90vw;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: var(--radius-sm);
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .lightbox-close:hover { background: rgba(255,255,255,0.3); }
+		
+		/* --- SECTION CONTACT RAPIDE --- */
+        .contact-strip {
+            background: var(--gris-clair);
+            padding: 3rem 2rem;
+        }
+
+        .contact-strip-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-strip h3 { font-size: 1.5rem; }
+
+        .contact-strip p { color: var(--gris-texte); font-size: 0.95rem; }
+
+        .contact-strip .phone {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--vert-fonce);
+            text-decoration: none;
+            display: block;
+            transition: color 0.2s;
+        }
+
+        .contact-strip .phone:hover { color: var(--vert-vif); }
+
+        @media (max-width: 768px) {
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-item.featured { grid-column: span 2; }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid { grid-template-columns: 1fr; }
+            .gallery-item.featured { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Logo MP Espaces Verts" class="logo-icon">
+                <div class="logo-text">
+                    <span class="brand">MP ESPACES VERTS</span>
+                    <span class="tagline">Paysagiste · Eure-et-Loir</span>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="creation.html">Création</a></li>
+                <li><a href="entretien.html">Entretien</a></li>
+                <li><a href="realisations.html" class="active">Réalisations</a></li>
+				<li><a href="galerie.html">Galerie</a></li>
+                <li><a href="contact.html" class="nav-cta">Devis gratuit</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="index.html">Accueil</a>
+            <a href="creation.html">Création & Aménagement</a>
+            <a href="entretien.html">Entretien de jardins</a>
+            <a href="realisations.html" class="active">Nos Réalisations</a>
+			<a href="galerie.html">Galerie</a>
+            <a href="contact.html">Demander un devis</a>
+        </div>
+    </nav>
+
+    <!-- EN-TÊTE PAGE -->
+    <div class="page-header">
+		<div class="container">
+			<span class="label-section" style="color:var(--vert-clair);">Savoir-faire</span>
+			<h1>Nos Réalisations Clients</h1>
+			<p><em>« Chaque projet est unique. Voici comment nous transformons vos extérieurs. »</em></p>
+		</div>
+	</div>
+
+    <!-- GALERIE -->
+    <section class="section">
+		<div class="container">
+			<div class="section-header">
+				<span class="label-section">Études de cas</span>
+				<div class="divider-gold"></div>
+				<h2>Des projets réalisés de A à Z</h2>
+			</div>
+
+			<div class="gallery-grid">
+
+				<!-- PROJET 1 -->
+				<div class="gallery-item featured">
+					<img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1200" alt="Aménagement complet jardin moderne">
+					<div class="overlay">
+						<div class="overlay-text">
+							Aménagement complet — Chartres<br><br>
+							• Création terrasse + pelouse<br>
+							• Plantation structurée<br>
+							• Budget maîtrisé
+						</div>
+					</div>
+				</div>
+
+				<!-- PROJET 2 -->
+				<div class="gallery-item">
+					<img src="https://images.unsplash.com/photo-1592150621744-aca64f48394a?auto=format&fit=crop&q=80&w=700" alt="Rénovation jardin ancien">
+					<div class="overlay">
+						<div class="overlay-text">
+							Rénovation jardin ancien<br><br>
+							• Défrichage complet<br>
+							• Remise à niveau sol<br>
+							• Nouveau gazon
+						</div>
+					</div>
+				</div>
+
+				<!-- PROJET 3 -->
+				<div class="gallery-item">
+					<img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&q=80&w=700" alt="Création terrasse dallée">
+					<div class="overlay">
+						<div class="overlay-text">
+							Terrasse sur mesure<br><br>
+							• Dallage pierre<br>
+							• Drainage intégré<br>
+							• Finition haut de gamme
+						</div>
+					</div>
+				</div>
+
+				<!-- PROJET 4 -->
+				<div class="gallery-item">
+					<img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&q=80&w=700" alt="Pose clôture moderne">
+					<div class="overlay">
+						<div class="overlay-text">
+							Clôture & portail<br><br>
+							• Sécurisation terrain<br>
+							• Pose rapide<br>
+							• Matériaux durables
+						</div>
+					</div>
+				</div>
+
+				<!-- PROJET 5 -->
+				<div class="gallery-item featured">
+					<img src="https://images.unsplash.com/photo-1558904541-efa843a96f09?auto=format&fit=crop&q=80&w=1200" alt="Création pelouse et nivellement terrain">
+					<div class="overlay">
+						<div class="overlay-text">
+							Engazonnement complet<br><br>
+							• Préparation sol<br>
+							• Nivellement précis<br>
+							• Résultat durable
+						</div>
+					</div>
+				</div>
+
+				<!-- PROJET 6 -->
+				<div class="gallery-item">
+					<img src="https://images.unsplash.com/photo-1586771107445-d3ca888129ff?auto=format&fit=crop&q=80&w=700" alt="Entretien grand terrain">
+					<div class="overlay">
+						<div class="overlay-text">
+							Entretien grand terrain<br><br>
+							• Débroussaillage<br>
+							• Taille régulière<br>
+							• Suivi annuel
+						</div>
+					</div>
+				</div>
+
+			</div>
+
+			<p style="text-align:center; margin-top:2rem; color:var(--gris-texte); font-style:italic; font-size:0.9rem;">
+				✔ Chaque chantier est étudié pour répondre précisément aux besoins du client et aux contraintes du terrain.
+			</p>
+		</div>
+	</section>
+
+    <!-- CTA -->
+    <div class="contact-strip" style="background:var(--gris-clair);">
+        <div class="contact-strip-inner">
+            <div>
+                <h3>Votre projet, notre prochain chantier ?</h3>
+                <p>Devis gratuit — Réponse sous 48h.</p>
+            </div>
+            <div style="text-align:center;">
+                <a href="tel:0237824327" class="phone">02 37 82 43 27</a>
+            </div>
+            <a href="contact.html" class="btn btn-primary">Nous contacter →</a>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+	  <div class="footer-container">
+
+		<!-- COLONNE 1 : IDENTITÉ -->
+		<div class="footer-col">
+		  <h3>MP Espaces Verts</h3>
+
+		  <p class="footer-desc">
+			Création, aménagement paysager et entretien de jardins en Eure-et-Loir.
+			Devis gratuit, réponse sous 48h.
+		  </p>
+
+		  <p class="footer-address">
+			📍 61 rue du Gland — 28210 Saint-Laurent-la-Gâtine
+		  </p>
+
+		  <a href="tel:0237824327" class="footer-phone">
+			📞 02 37 82 43 27
+		  </a>
+
+		  <div class="footer-badge">
+			★ Adhérent UNEP
+		  </div>
+		</div>
+
+		<!-- COLONNE 2 : NAVIGATION -->
+		<div class="footer-col">
+		  <h4>Navigation</h4>
+
+		  <a href="index.html">Accueil</a>
+		  <a href="creation.html">Création & Aménagement</a>
+		  <a href="entretien.html">Entretien de jardins</a>
+		  <a href="realisations.html">Nos réalisations</a>
+		  <a href="galerie.html">Galerie</a>
+		  <a href="contact.html">Demander un devis</a>
+		</div>
+
+		<!-- COLONNE 3 : LÉGAL -->
+		<div class="footer-col">
+		  <h4>Informations légales</h4>
+
+		  <p class="footer-legal">
+			Maxime MADELAINE<br>
+			Président MP Entretien & MP Création Espaces Verts<br><br>
+
+			SAS — Capital : 7 500 €<br>
+			RCS : 480 523 471<br>
+			TVA : FR75 480523471<br><br>
+
+			Hébergement : IONOS
+		  </p>
+		</div>
+
+	  </div>
+
+	  <!-- BAS -->
+	  <div class="footer-bottom">
+		<span>© 2026 MP Espaces Verts — Tous droits réservés.</span>
+		<span>Site optimisé mobile · Eure-et-Loir</span>
+	  </div>
+	</footer>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+        <img class="lightbox-img" id="lightbox-img" src="" alt="">
+    </div>
+
+    <script>
+        // Menu mobile
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('open');
+        });
+
+        // Lightbox — agrandir une photo au clic
+        function openLightbox(item) {
+            const img = item.querySelector('img');
+            document.getElementById('lightbox-img').src = img.src;
+            document.getElementById('lightbox-img').alt = img.alt;
+            document.getElementById('lightbox').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // Fermeture avec la touche Échap
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // Filtres galerie
+        function filterGallery(cat, btn) {
+            // Activer le bouton cliqué
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            // Afficher/masquer les photos
+            document.querySelectorAll('.gallery-item').forEach(item => {
+                if (cat === 'all' || item.dataset.cat === cat) {
+                    item.style.display = '';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

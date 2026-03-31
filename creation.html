@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Création & Aménagement Paysager | MP Espaces Verts — St Laurent la Gâtine (28)</title>
+    <meta name="description" content="Allées, terrasses, portails, clôtures, engazonnements, plantations, bassins, arrosage intégré… MP Espaces Verts crée et aménage votre jardin en Eure-et-Loir.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+    <style>
+        /* --- GRILLE DE PRESTATIONS --- */
+        .prestations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .prestation-card {
+            background: var(--blanc);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .prestation-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .prestation-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .prestation-card:hover img { transform: scale(1.05); }
+
+        .prestation-card .img-wrap { overflow: hidden; }
+
+        .prestation-card-body {
+            padding: 1.5rem;
+        }
+
+        .prestation-card-body h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .prestation-card-body ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .prestation-card-body ul li {
+            font-size: 0.88rem;
+            color: var(--gris-texte);
+            padding: 0.35rem 0;
+            border-bottom: 1px solid var(--gris-clair);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .prestation-card-body ul li::before {
+            content: '›';
+            color: var(--vert-vif);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        /* --- HIGHLIGHT MAÇONNERIE --- */
+        .highlight-band {
+            background: var(--vert-fonce);
+            color: var(--blanc);
+            padding: 4rem 2rem;
+            border-radius: var(--radius);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .highlight-band h2 { color: var(--blanc); font-size: clamp(1.6rem, 3vw, 2.5rem); }
+        .highlight-band p { color: rgba(255,255,255,0.78); margin-top: 0.75rem; line-height: 1.7; }
+
+        .highlight-band img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+        }
+		
+		/* --- SECTION CONTACT RAPIDE --- */
+        .contact-strip {
+            background: var(--gris-clair);
+            padding: 3rem 2rem;
+        }
+
+        .contact-strip-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-strip h3 { font-size: 1.5rem; }
+
+        .contact-strip p { color: var(--gris-texte); font-size: 0.95rem; }
+
+        .contact-strip .phone {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--vert-fonce);
+            text-decoration: none;
+            display: block;
+            transition: color 0.2s;
+        }
+
+        .contact-strip .phone:hover { color: var(--vert-vif); }
+
+        @media (max-width: 768px) {
+            .highlight-band { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Logo MP Espaces Verts" class="logo-icon">
+                <div class="logo-text">
+                    <span class="brand">MP ESPACES VERTS</span>
+                    <span class="tagline">Paysagiste · Eure-et-Loir</span>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="creation.html" class="active">Création</a></li>
+                <li><a href="entretien.html">Entretien</a></li>
+                <li><a href="realisations.html">Réalisations</a></li>
+				<li><a href="galerie.html">Galerie</a></li>
+                <li><a href="contact.html" class="nav-cta">Devis gratuit</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="index.html">Accueil</a>
+            <a href="creation.html" class="active">Création & Aménagement</a>
+            <a href="entretien.html">Entretien de jardins</a>
+            <a href="realisations.html">Nos Réalisations</a>
+			<a href="galerie.html">Galerie</a>
+            <a href="contact.html">Demander un devis</a>
+        </div>
+    </nav>
+
+    <!-- EN-TÊTE PAGE -->
+    <div class="page-header">
+        <div class="container">
+            <span class="label-section" style="color:var(--vert-clair);">Nos expertises</span>
+            <h1>Création & Aménagement Paysager</h1>
+            <p>De la conception à la réalisation, nous donnons vie à vos projets de jardin en Eure-et-Loir.</p>
+        </div>
+    </div>
+
+    <!-- GRILLE PRESTATIONS -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="label-section">Nos savoir-faire</span>
+                <div class="divider-gold"></div>
+                <h2>Toutes nos compétences pour valoriser votre jardin</h2>
+            </div>
+
+            <div class="prestations-grid">
+
+                <!-- Allées & Terrasses -->
+                <div class="prestation-card">
+                    <div class="img-wrap">
+                        <!-- IMAGE ALLÉES — remplacer l'URL -->
+                        <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&q=80&w=700" alt="Allées et terrasses en pavés">
+                    </div>
+                    <div class="prestation-card-body">
+                        <h3>Allées & Terrasses</h3>
+                        <ul>
+                            <li>Pose de pavés, dallage</li>
+                            <li>Terrasses bois, composite ou minérale</li>
+                            <li>Revêtements béton imprimé</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Portails & Clôtures -->
+                <div class="prestation-card">
+                    <div class="img-wrap">
+                        <!-- IMAGE PORTAILS — remplacer l'URL -->
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&q=80&w=700" alt="Portails et clôtures">
+                    </div>
+                    <div class="prestation-card-body">
+                        <h3>Portails & Clôtures</h3>
+                        <ul>
+                            <li>Pose de portails et portillons</li>
+                            <li>Clôtures, bordures, grillages</li>
+                            <li>Sécurisation de propriété</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Murs & Escaliers -->
+                <div class="prestation-card">
+                    <div class="img-wrap">
+                        <!-- IMAGE MURS — remplacer l'URL -->
+                        <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&q=80&w=700" alt="Murs murets escaliers paysagers">
+                    </div>
+                    <div class="prestation-card-body">
+                        <h3>Murs, Murets & Escaliers</h3>
+                        <ul>
+                            <li>Murets en pierre ou béton</li>
+                            <li>Escaliers extérieurs</li>
+                            <li>Retenues de terre</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Engazonnement -->
+                <div class="prestation-card">
+                    <div class="img-wrap">
+                        <!-- IMAGE GAZON — remplacer l'URL -->
+                        <img src="https://images.unsplash.com/photo-1558904541-efa843a96f09?auto=format&fit=crop&q=80&w=700" alt="Engazonnement semis placage pelouse">
+                    </div>
+                    <div class="prestation-card-body">
+                        <h3>Engazonnements</h3>
+                        <ul>
+                            <li>Semis de gazon</li>
+                            <li>Pose de gazon en plaques</li>
+                            <li>Préparation et amendement du sol</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Plantations & Massifs -->
+                <div class="prestation-card">
+                    <div class="img-wrap">
+                        <!-- IMAGE PLANTATION — remplacer l'URL -->
+                        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&q=80&w=700" alt="Plantations massifs minéraux jardin">
+                    </div>
+                    <div class="prestation-card-body">
+                        <h3>Plantations & Massifs</h3>
+                        <ul>
+                            <li>Plantations arbres et arbustes</li>
+                            <li>Massifs minéraux et floraux</li>
+                            <li>Carrés de potager</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Bassins & Arrosage -->
+                <div class="prestation-card">
+                    <div class="img-wrap">
+                        <!-- IMAGE BASSIN — remplacer l'URL -->
+                        <img src="https://images.unsplash.com/photo-1447433589675-4aaa569f3e05?auto=format&fit=crop&q=80&w=700" alt="Bassins et arrosage intégré jardin">
+                    </div>
+                    <div class="prestation-card-body">
+                        <h3>Bassins & Arrosage Intégré</h3>
+                        <ul>
+                            <li>Création de bassins et plans d'eau</li>
+                            <li>Systèmes d'arrosage automatique</li>
+                            <li>Installation enterrée et programmable</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOC MISE EN AVANT MAÇONNERIE -->
+    <section style="padding: 0 0 6rem;">
+        <div class="container">
+            <div class="highlight-band">
+                <div>
+                    <span class="label-section" style="color:var(--vert-clair);">Spécialité</span>
+                    <div class="divider-gold" style="margin:0.75rem 0;"></div>
+                    <h2>Maçonnerie paysagère : pose de pavés</h2>
+                    <p>
+                        La pose de pavés, c'est l'un de nos métiers de cœur. Qu'il s'agisse d'une allée de garage, d'une cour ou d'un espace de circulation, nous réalisons des ouvrages durables et esthétiques, adaptés à vos terrains et à vos goûts.
+                    </p>
+                    <div style="margin-top:1.5rem;">
+                        <a href="contact.html" class="btn btn-gold" style="margin-top:1rem;">Demander un devis →</a>
+                    </div>
+                </div>
+                <!-- IMAGE PAVÉS — remplacer l'URL -->
+                <img src="https://images.unsplash.com/photo-1601580391237-19f1c16c9938?auto=format&fit=crop&q=80&w=700" alt="Pose de pavés maçonnerie paysagère MP Espaces Verts">
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA CONTACT -->
+    <div class="contact-strip" style="background:var(--gris-clair);">
+        <div class="contact-strip-inner">
+            <div>
+                <h3>Un projet d'aménagement ?</h3>
+                <p>Contactez-nous pour un devis gratuit, réponse sous 48h.</p>
+            </div>
+            <div style="text-align:center;">
+                <a href="tel:0237824327" class="phone">02 37 82 43 27</a>
+                <small style="display:block; color:var(--gris-texte); font-size:0.78rem; margin-top:0.3rem;">Du lundi au vendredi — 9h à 16h30</small>
+            </div>
+            <a href="contact.html" class="btn btn-primary">Formulaire de contact →</a>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+	  <div class="footer-container">
+
+		<!-- COLONNE 1 : IDENTITÉ -->
+		<div class="footer-col">
+		  <h3>MP Espaces Verts</h3>
+
+		  <p class="footer-desc">
+			Création, aménagement paysager et entretien de jardins en Eure-et-Loir.
+			Devis gratuit, réponse sous 48h.
+		  </p>
+
+		  <p class="footer-address">
+			📍 61 rue du Gland — 28210 Saint-Laurent-la-Gâtine
+		  </p>
+
+		  <a href="tel:0237824327" class="footer-phone">
+			📞 02 37 82 43 27
+		  </a>
+
+		  <div class="footer-badge">
+			★ Adhérent UNEP
+		  </div>
+		</div>
+
+		<!-- COLONNE 2 : NAVIGATION -->
+		<div class="footer-col">
+		  <h4>Navigation</h4>
+
+		  <a href="index.html">Accueil</a>
+		  <a href="creation.html">Création & Aménagement</a>
+		  <a href="entretien.html">Entretien de jardins</a>
+		  <a href="realisations.html">Nos réalisations</a>
+		  <a href="galerie.html">Galerie</a>
+		  <a href="contact.html">Demander un devis</a>
+		</div>
+
+		<!-- COLONNE 3 : LÉGAL -->
+		<div class="footer-col">
+		  <h4>Informations légales</h4>
+
+		  <p class="footer-legal">
+			Maxime MADELAINE<br>
+			Président MP Entretien & MP Création Espaces Verts<br><br>
+
+			SAS — Capital : 7 500 €<br>
+			RCS : 480 523 471<br>
+			TVA : FR75 480523471<br><br>
+
+			Hébergement : IONOS
+		  </p>
+		</div>
+
+	  </div>
+
+	  <!-- BAS -->
+	  <div class="footer-bottom">
+		<span>© 2026 MP Espaces Verts — Tous droits réservés.</span>
+		<span>Site optimisé mobile · Eure-et-Loir</span>
+	  </div>
+	</footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('open');
+        });
+    </script>
+</body>
+</html>
